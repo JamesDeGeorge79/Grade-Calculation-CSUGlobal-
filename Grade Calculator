@@ -1,0 +1,46 @@
+package grade_calculation2;
+import java.util.Scanner;
+public class Grade_Calcualtion_2 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		System.out.println("Grade Calculation");
+		 Scanner input = new Scanner(System.in);
+
+		 double sum = 0;
+	        double max = Double.NEGATIVE_INFINITY;
+	        double min = Double.POSITIVE_INFINITY;
+
+	        for (int i = 1; i <= 10; i++) {
+	            double grade;
+
+	            while (true) { 
+	                System.out.print("Enter grade: ");
+	                if (input.hasNextDouble()) {
+	                    grade = input.nextDouble();
+	                    break;
+	                }
+	            }
+
+	            sum += grade;
+
+	            if (grade > max) {
+	                max = grade;
+	            }
+	            if (grade < min) {
+	                min = grade;
+	            }
+	            
+	            double currentAverage = sum / i;
+	            System.out.printf("Average after %d Grade(s): %.2f%n", i, currentAverage);
+	        }
+
+	        System.out.println("\nFinal Results:");
+	        System.out.printf("Average: %.2f%n", sum / 10);
+	        System.out.printf("Maximum: %.2f%n", max);
+	        System.out.printf("Minimum: %.2f%n", min);
+	        System.out.println("Grading Complete!");
+
+	        
+	    }
+	}
